@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The starting index zero from OFFSET is included, and the smallest possible value of n is zero in both formulations.",
+      "clause": "natural-index",
+      "conclusion": "The universal quantifier binds the entire equality of the rational coefficient and the finite trinomial sum.",
+      "definitions": "The index is the exponent of the power series coefficient defining a(n) and serves as the outer parameter of the equality.",
+      "dependencies": "The Lean natural number type binds n independently of the choice of proof or any finite verification range.",
+      "hypotheses": "The nonnegative integer restriction is exactly the natural number type, and the target imposes no further restriction on n.",
+      "nonvacuity": "The index set contains zero and all its natural successors, so the equality is required at an actual first term.",
+      "quantifiers": "The index ranges over every integer at least zero in the OEIS conjecture and over every Nat in Lean.",
+      "scope_and_credit": "A077864 OFFSET supplies the initial index and Werner Schulte’s FORMULA entry states the conjecture for all n at least zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero each inverse contributes constant term one, so the left side starts with a(0) equal to one.",
+      "clause": "generating-function",
+      "conclusion": "PowerSeries.coeff n selects the left-hand a(n), including the correct negative signs and the exponents two and three.",
+      "definitions": "The two inverse factors represent precisely the reciprocal of the product (1−x)(1−x−2x²−x³) in rational formal power series.",
+      "dependencies": "The coefficient, series variable, multiplication, and formal inverse are the Mathlib power series operations over Rat.",
+      "hypotheses": "Both factors have constant coefficient one and consequently admit the formal inverses displayed in the target.",
+      "nonvacuity": "The inverse product exists as a formal power series and hence defines a rational coefficient at every natural degree.",
+      "quantifiers": "For each natural n, coefficient extraction is applied to the same fixed rational generating function.",
+      "scope_and_credit": "The A077864 heading supplies the generating function and N. J. A. Sloane is credited for the sequence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant terms are one since every positive power of the formal variable has zero constant coefficient.",
+      "clause": "formal-expansion",
+      "conclusion": "The left side denotes a coefficient of the formal inverse product in the rational power series ring.",
+      "definitions": "Expanding at zero means formal expansion in the variable X, and Rat specifies the coefficient field for the series.",
+      "dependencies": "Mathlib formal power series and their inverses capture the coefficient convention, and the target imports Mathlib.",
+      "hypotheses": "The displayed denominators supply their own invertibility condition because both have constant coefficient one.",
+      "nonvacuity": "The formal inverses exist from their unit constant terms, and the coefficient operation is defined algebraically.",
+      "quantifiers": "The coefficient convention applies uniformly to every natural degree, including degree zero.",
+      "scope_and_credit": "This coefficient convention makes the A077864 heading precise and is shared by the fixed upstream definition generatingSeries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the only entry is T(1,1). At every upper summation endpoint the column is still within its row.",
+      "clause": "trinomial-entry",
+      "conclusion": "The polynomial coefficient gives T at the stated row and odd column and represents its integer value in the rationals.",
+      "definitions": "Polynomial.coeff takes the degree k coefficient of the mth power of 1 + X + X², which is the A027907 row definition.",
+      "dependencies": "The target uses the rational Mathlib polynomial coefficient and a natural exponent, with the triangle entry expanded inline.",
+      "hypotheses": "Membership in the sum implies 2j ≤ n. Hence the row is positive and 0 ≤ 2j + 1 ≤ 2(n + 1 − j).",
+      "nonvacuity": "Each indexed pair lies in the triangle, and at least one such pair is present since j equal to zero is always included.",
+      "quantifiers": "The source defines the row and column for nonnegative m and k. Lean instantiates them with n + 1 − j and 2j + 1.",
+      "scope_and_credit": "A027907 provides the triangle definition. Schulte specifies the row and column substitutions in the A077864 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range has one term for n equal to zero. For even and odd n, its largest j is the floor of n divided by two.",
+      "clause": "diagonal-identity",
+      "conclusion": "The target asserts equality in the stated direction between the coefficient a(n) and the sum of T(n + 1 − j, 2j + 1).",
+      "definitions": "Finset.range (n / 2 + 1) uses natural division and exactly encodes the inclusive summation bound in the source.",
+      "dependencies": "The target uses Mathlib finite sums and coefficient operations. The proof candidate invokes the pinned schulte_a077864 for each n.",
+      "hypotheses": "The equation is unconditional. Membership of j ensures the natural subtraction gives the intended row without truncation.",
+      "nonvacuity": "Every range has j equal to zero and both sides are defined. At n equal to zero, the sole summand and the constant coefficient are both one.",
+      "quantifiers": "The outer n runs over all naturals. The inner j runs from zero through the floor of n divided by two, inclusively.",
+      "scope_and_credit": "Werner Schulte proposed the exact equality on 29 September 2015. The pinned TrureTuring theorem proves every natural index, including zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a077073247d7982d4134da734c20fcc91812111c03f73948094c6b9d55579bc9",
+  "repository": "lean4human/L4H-20261210-164038-3ED7-schulte-a077864-odd-trinomial-diagonal-sums",
+  "reviewer_operation": "site-review-XmdoC5JoiqLYEhN8uR-pXyhj7zz623tD_r-7nvoiBfU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry supplies the generating function in its heading, the initial index in OFFSET, and the sole conjectured equality in the third FORMULA entry. Its A027907 reference supplies the trinomial triangle. These account for the entire universal equality, both coefficient definitions and the finite summation range. The other descriptions and computational examples supply context for this single question.",
+  "source_digest": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480",
+  "target_id": "proposition"
+}
