@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a(n)$ be the coefficient defining OEIS A077864.",
+      "id": "natural-index",
+      "lean_fragment": "∀ n : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=[x^n]\\frac{1}{(1-x)(1-x-2x^2-x^3)}.\n$$",
+      "id": "generating-function",
+      "lean_fragment": "PowerSeries.coeff n\n        ((1 - PowerSeries.X : PowerSeries Rat)⁻¹ *\n          (1 - PowerSeries.X - 2 * PowerSeries.X ^ 2 - PowerSeries.X ^ 3)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each factor in the denominator has constant coefficient $1$. The coefficient $[x^n]$ is taken in the formal expansion at $x=0$ over $\\mathbb{Q}$.",
+      "id": "formal-expansion",
+      "lean_fragment": "((1 - PowerSeries.X : PowerSeries Rat)⁻¹ *\n          (1 - PowerSeries.X - 2 * PowerSeries.X ^ 2 - PowerSeries.X ^ 3)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $m$ and $k$ with $0\\le k\\le 2m$, let $T(m,k)$ be the trinomial coefficient in row $m$ and column $k$ of OEIS A027907.\n\n$$\nT(m,k)=[x^k](1+x+x^2)^m.\n$$",
+      "id": "trinomial-entry",
+      "lean_fragment": "Polynomial.coeff ((1 + Polynomial.X + Polynomial.X ^ 2 : Polynomial Rat) ^ (n + 1 - j))\n          (2 * j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Schulte conjectured that for every nonnegative integer $n$,\n\n$$\na(n)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} T(n+1-j,2j+1).\n$$",
+      "id": "diagonal-identity",
+      "lean_fragment": "  ∀ n : Nat,\n    PowerSeries.coeff n\n        ((1 - PowerSeries.X : PowerSeries Rat)⁻¹ *\n          (1 - PowerSeries.X - 2 * PowerSeries.X ^ 2 - PowerSeries.X ^ 3)⁻¹) =\n      ∑ j ∈ Finset.range (n / 2 + 1),\n        Polynomial.coeff ((1 + Polynomial.X + Polynomial.X ^ 2 : Polynomial Rat) ^ (n + 1 - j))\n          (2 * j + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6788366f32148a3039f876d34bba2a4384f17086",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full identity for every natural index. It uses rational formal power series for the left side and rational polynomial coefficients for the trinomial entries.",
+      "credit": "OEIS credits N. J. A. Sloane for A077864 and Werner Schulte for the conjecture contributed on 29 September 2015. The pinned TrureTuring theorem schulte_a077864 proves the complete identity.",
+      "motivation": "The conjecture connects a rational generating function to the odd columns of the trinomial triangle along a finite diagonal for each natural index.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ be the coefficient defining OEIS A077864.\n\n$$\na(n)=[x^n]\\frac{1}{(1-x)(1-x-2x^2-x^3)}.\n$$\n\nFor nonnegative integers $m$ and $k$ with $0\\le k\\le 2m$, let $T(m,k)$ be the trinomial coefficient in row $m$ and column $k$ of OEIS A027907.\n\n$$\nT(m,k)=[x^k](1+x+x^2)^m.\n$$\n\nSchulte conjectured that for every nonnegative integer $n$,\n\n$$\na(n)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} T(n+1-j,2j+1).\n$$",
+      "title": "Schulte’s conjecture on odd trinomial diagonal sums in OEIS A077864"
+    },
+    "zh": {
+      "contribution": "Lean 目标对所有自然数下标陈述完整恒等式，以有理系数形式幂级数给出左侧，并用有理系数多项式的系数表示三项式系数。",
+      "credit": "OEIS A077864 的条目署名为 N. J. A. Sloane。Werner Schulte 于 2015 年 9 月 29 日提出此猜想。TrureTuring 固定提交中的定理 schulte_a077864 证明完整恒等式。",
+      "motivation": "该猜想把有理生成函数的系数与三项式系数三角形中对应对角线的奇数列有限和联系起来。",
+      "statement": "对每个非负整数 $n$，令 $a(n)$ 为 OEIS A077864 的第 $n$ 项，由下式定义。\n\n$$\na(n)=[x^n]\\frac{1}{(1-x)(1-x-2x^2-x^3)}.\n$$\n\n对非负整数 $m,k$ 且 $0\\le k\\le 2m$，令 $T(m,k)$ 为 OEIS A027907 第 $m$ 行、第 $k$ 列的三项式系数。\n\n$$\nT(m,k)=[x^k](1+x+x^2)^m.\n$$\n\n舒尔特猜想，对每个非负整数 $n$，都有\n\n$$\na(n)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} T(n+1-j,2j+1).\n$$",
+      "title": "舒尔特关于 OEIS A077864 三项式系数奇对角线和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164038-3ED7-schulte-a077864-odd-trinomial-diagonal-sums",
+  "review_scope": {
+    "boundary_cases": "Zero is included and gives one summand with row one and column one. Natural division uses the floor for odd indices, and the upper endpoint remains included for either parity.",
+    "correspondence": {
+      "conclusion": "For every natural n the nth coefficient equals the finite sum of row n + 1 − j and column 2j + 1 entries, with j from zero through the floor of n divided by two.",
+      "correspondence": "PowerSeries.coeff over Rat, the identical inverse factors, Polynomial.coeff over Rat, and Finset.range (n / 2 + 1) implement the two coefficient definitions and the inclusive finite sum.",
+      "definitions": "Use the formal reciprocal of the two denominator factors for a(n). The row m of the trinomial triangle consists of the coefficients of the mth power of 1 + x + x².",
+      "hypotheses": "The only restriction on n is that it is a nonnegative integer. The source bounds for row and column are satisfied for every term of the sum.",
+      "reviewer": "site-review-XmdoC5JoiqLYEhN8uR-pXyhj7zz623tD_r-7nvoiBfU",
+      "scope": "The target covers exactly the one equality conjectured in A077864 at every natural index. The other OEIS descriptions provide context. The cited fixed Lean theorem covers that entire equality.",
+      "source_statement": "The A077864 heading and OFFSET fix the coefficient sequence. The third FORMULA entry gives Schulte’s single conjectured equality, using the A027907 triangle."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the proposition directly. The separate solution expands the three public definitions of the fixed TrureTuring declaration.",
+    "domains": "The target index and the summation index are natural numbers. Both sides are rational values, and all referenced trinomial coefficients lie in the source triangle.",
+    "nonvacuity": "All natural indices occur and every summation contains j equal to zero. The denominator factors are units by their constant coefficients.",
+    "preparer": "site-publication-6788366f32148a3039f876d34bba2a4384f17086",
+    "reviewer": "site-review-XmdoC5JoiqLYEhN8uR-pXyhj7zz623tD_r-7nvoiBfU",
+    "source_sha256": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480",
+    "target_digest": "2f39aef9d2ee683aee7fbad22555b8e21cb47c6025e81a9956292a4c45867cfd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A077864, FORMULA, third entry, credited to Werner Schulte on 29 September 2015. The sequence heading and OFFSET specify the generating function and its starting index.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane is credited for the sequence entry. Werner Schulte proposed the trinomial diagonal identity on 29 September 2015. The cited Trureturing theorem proves that identity for every nonnegative index.",
+    "revision": "6788366f32148a3039f876d34bba2a4384f17086",
+    "sha256": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480"
+  },
+  "source_digest": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480",
+  "sources": {
+    "README.md": {
+      "sha256": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    PowerSeries.coeff n\n        ((1 - PowerSeries.X : PowerSeries Rat)⁻¹ *\n          (1 - PowerSeries.X - 2 * PowerSeries.X ^ 2 - PowerSeries.X ^ 3)⁻¹) =\n      ∑ j ∈ Finset.range (n / 2 + 1),\n        Polynomial.coeff ((1 + Polynomial.X + Polynomial.X ^ 2 : Polynomial Rat) ^ (n + 1 - j))\n          (2 * j + 1)\n",
+    "state": "preparing",
+    "target_digest": "2f39aef9d2ee683aee7fbad22555b8e21cb47c6025e81a9956292a4c45867cfd"
+  },
+  "target_id": "proposition"
+}
