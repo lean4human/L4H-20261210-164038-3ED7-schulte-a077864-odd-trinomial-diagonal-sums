@@ -24,6 +24,30 @@
           "value": "这条恒等式用三项式系数三角形中一条对角线上的奇数列求和，表示有理生成函数的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is included and gives one summand with row one and column one. Natural division uses the floor for odd indices, and the upper endpoint remains included for either parity.",
+        "correspondence": {
+          "conclusion": "For every natural n the nth coefficient equals the finite sum of row n + 1 − j and column 2j + 1 entries, with j from zero through the floor of n divided by two.",
+          "correspondence": "PowerSeries.coeff over Rat, the identical inverse factors, Polynomial.coeff over Rat, and Finset.range (n / 2 + 1) implement the two coefficient definitions and the inclusive finite sum.",
+          "definitions": "Use the formal reciprocal of the two denominator factors for a(n). The row m of the trinomial triangle consists of the coefficients of the mth power of 1 + x + x².",
+          "hypotheses": "The only restriction on n is that it is a nonnegative integer. The source bounds for row and column are satisfied for every term of the sum.",
+          "reviewer": "site-review-XmdoC5JoiqLYEhN8uR-pXyhj7zz623tD_r-7nvoiBfU",
+          "scope": "The target covers exactly the one equality conjectured in A077864 at every natural index. The other OEIS descriptions provide context. The cited fixed Lean theorem covers that entire equality.",
+          "source_statement": "The A077864 heading and OFFSET fix the coefficient sequence. The third FORMULA entry gives Schulte’s single conjectured equality, using the A027907 triangle."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the proposition directly. The separate solution expands the three public definitions of the fixed TrureTuring declaration.",
+        "domains": "The target index and the summation index are natural numbers. Both sides are rational values, and all referenced trinomial coefficients lie in the source triangle.",
+        "evidence": {
+          "audit_sha256": "b61399de1efef0d5682351dda40cf7faaa8ad246ecbf69cbcc05268d349f32ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a077073247d7982d4134da734c20fcc91812111c03f73948094c6b9d55579bc9"
+        },
+        "nonvacuity": "All natural indices occur and every summation contains j equal to zero. The denominator factors are units by their constant coefficients.",
+        "preparer": "site-publication-6788366f32148a3039f876d34bba2a4384f17086",
+        "reviewer": "site-review-XmdoC5JoiqLYEhN8uR-pXyhj7zz623tD_r-7nvoiBfU",
+        "source_sha256": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480",
+        "target_digest": "2f39aef9d2ee683aee7fbad22555b8e21cb47c6025e81a9956292a4c45867cfd"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "6788366f32148a3039f876d34bba2a4384f17086",
         "sha256": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f39aef9d2ee683aee7fbad22555b8e21cb47c6025e81a9956292a4c45867cfd"
     }
   }
