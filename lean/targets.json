@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164038-3ED7-schulte-a077864-odd-trinomial-diagonal-sums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a(n)$ be the coefficient defining OEIS A077864.\n\n$$\na(n)=[x^n]\\frac{1}{(1-x)(1-x-2x^2-x^3)}.\n$$\n\nFor nonnegative integers $m$ and $k$ with $0\\le k\\le 2m$, let $T(m,k)$ be the trinomial coefficient in row $m$ and column $k$ of OEIS A027907.\n\n$$\nT(m,k)=[x^k](1+x+x^2)^m.\n$$\n\nSchulte conjectured that for every nonnegative integer $n$,\n\n$$\na(n)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} T(n+1-j,2j+1).\n$$",
+          "title": "Schulte’s conjecture on odd trinomial diagonal sums in OEIS A077864",
+          "value": "The identity expresses the coefficients of the rational generating function as sums along a diagonal of the trinomial triangle using odd column indices."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $a(n)$ 为 OEIS A077864 的第 $n$ 项，由下式定义。\n\n$$\na(n)=[x^n]\\frac{1}{(1-x)(1-x-2x^2-x^3)}.\n$$\n\n对非负整数 $m,k$ 且 $0\\le k\\le 2m$，令 $T(m,k)$ 为 OEIS A027907 第 $m$ 行、第 $k$ 列的三项式系数。\n\n$$\nT(m,k)=[x^k](1+x+x^2)^m.\n$$\n\n舒尔特猜想，对每个非负整数 $n$，都有\n\n$$\na(n)=\\sum_{j=0}^{\\lfloor n/2\\rfloor} T(n+1-j,2j+1).\n$$",
+          "title": "舒尔特关于 OEIS A077864 三项式系数奇对角线和的猜想",
+          "value": "这条恒等式用三项式系数三角形中一条对角线上的奇数列求和，表示有理生成函数的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A077864, FORMULA, third entry, credited to Werner Schulte on 29 September 2015. The sequence heading and OFFSET specify the generating function and its starting index.",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane is credited for the sequence entry. Werner Schulte proposed the trinomial diagonal identity on 29 September 2015. The cited Trureturing theorem proves that identity for every nonnegative index.",
+        "revision": "6788366f32148a3039f876d34bba2a4384f17086",
+        "sha256": "7779ec97329e7ed8a986588d6d9d1316b180c1c84624dd6cafba301a64798480"
+      },
+      "state": "preparing",
+      "target_digest": "2f39aef9d2ee683aee7fbad22555b8e21cb47c6025e81a9956292a4c45867cfd"
+    }
+  }
 }
